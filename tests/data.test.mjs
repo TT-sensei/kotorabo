@@ -253,3 +253,37 @@ test("達成バッジは6ジャンルに対応し、学習過程も評価する"
   ["process-first-step", "process-comeback", "process-hint", "process-review", "process-transfer", "rank-2"]
     .forEach((id) => assert.ok(ids.includes(id), id));
 });
+
+
+test("入門語彙の文脈と選択肢は正答の根拠が一つに定まる", () => {
+  const question = (id) => QUESTIONS.find((item) => item.id === id);
+  const option = (item, text) => item.options.find((choice) => choice.text === text);
+
+  const deepPuddle = question("kb2-ev-m-03");
+  assert.match(deepPuddle.context, /足首まで水につかる/);
+  assert.equal(option(deepPuddle, "深い").quality, "best");
+  assert.equal(option(deepPuddle, "広い").quality, "incorrect");
+
+  const floatingLeaf = question("kb2-ev-m-05");
+  assert.doesNotMatch(floatingLeaf.context, /うかんでいます/);
+  assert.equal(option(floatingLeaf, "うかぶ").quality, "best");
+
+  for (const [id, answer] of [
+    ["kb2-ev-s-02", "つるつる"],
+    ["kb2-ev-s-03", "回る"],
+    ["kb2-ev-s-04", "ぼんやり"],
+    ["kb2-ev-s-06", "静かに"],
+    ["kb2-ev-l-01", "まとめる"],
+    ["kb2-ev-l-03", "比べる"],
+    ["kb2-ev-l-04", "記録する"],
+    ["kb2-ev-l-05", "結果"],
+    ["kb2-ev-l-06", "書き直す"],
+  ]) {
+    assert.equal(option(question(id), answer).quality, "incorrect", `${id}: ${answer}`);
+  }
+
+  assert.equal(question("kb2-ev-m-03").version, 2);
+  assert.equal(question("kb2-ev-l-06").version, 2);
+  assert.equal(question("kb2-mv-meaning-04").version, 2);
+  assert.equal(question("kb2-mv-precise-08").version, 2);
+});
