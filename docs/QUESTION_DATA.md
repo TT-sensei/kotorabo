@@ -15,7 +15,6 @@
 | `early-vocabulary.js` | 入門語彙36問（L1・L2中心、6ジャンル各6問） |
 | `low-grade.js` | 低学年（レベル1・2）の土台を厚くする24問。レベル1はひらがな中心 |
 | `transfer-plus.js` | 1問だけだった語を別の文脈で確かめるtransfer問題10問と、acceptableで程度の違いを学ぶ感覚の新語6問 |
-| `early-vocabulary.js` | L1・L2を中心にした入門語彙36問（6ジャンル各6問） |
 
 旧版の `sentence.js`、`connection.js`、`passage.js`、`connectives-extra.js` は、現在の問題バンクに読み込みません。ことわざ・慣用句・故事成語は専用アプリ「ことばのしるべ」に集約し、ことラボの有効な問題バンクには含めません。
 
