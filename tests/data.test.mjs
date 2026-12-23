@@ -287,3 +287,25 @@ test("入門語彙の文脈と選択肢は正答の根拠が一つに定まる",
   assert.equal(question("kb2-mv-meaning-04").version, 2);
   assert.equal(question("kb2-mv-precise-08").version, 2);
 });
+
+
+test("強さ・目的・意味の違いを誤答に正しく分類する", () => {
+  const question = (id) => QUESTIONS.find((item) => item.id === id);
+  const option = (item, text) => item.options.find((choice) => choice.text === text);
+
+  for (const [id, answer] of [
+    ["kb2-w-l2-01", "びゅうびゅう"],
+    ["kb2-w-l2-04", "しとしと"],
+    ["kb2-w-l3-01", "伝えた"],
+    ["kb2-w-l3-02", "期待"],
+    ["kb2-w-l5-04", "調査をした目的"],
+    ["kb2-w-l5-05", "影響"],
+    ["kb2-w-l6-02", "問題は困っている点、課題は学校から出る宿題だけである。"],
+    ["sys-group-12", "料理する"],
+  ]) {
+    assert.equal(option(question(id), answer).quality, "incorrect", `${id}: ${answer}`);
+  }
+
+  assert.equal(question("kb2-w-l5-05").version, 2);
+  assert.equal(question("sys-group-12").version, 2);
+});
