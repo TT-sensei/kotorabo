@@ -22,7 +22,7 @@ const entries = [
   { id:"group-09", level:2, skill:"words.semantic_groups", subskill:"音を表す言葉", theme:"雨", context:"大つぶの雨が、強くふっています。", prompt:"音や様子に合う言葉は？", best:"ざあざあ", acceptable:"ばらばら", wrong:["きらきら","ふわふわ"], reason:"強い雨の大きな音には「ざあざあ」が合います。", hint:"雨の音を口に出してみよう。" },
   { id:"group-10", level:2, skill:"words.semantic_groups", subskill:"様子を表す言葉", theme:"自然", context:"風で葉が軽く動いています。", prompt:"様子に合う言葉は？", best:"ゆらゆら", acceptable:"ひらひら", wrong:["ぐうぐう","ぴかぴか"], reason:"左右にゆっくり動く様子は「ゆらゆら」です。", hint:"葉がどちらへ動くか想像しよう。" },
   { id:"group-11", level:2, skill:"words.semantic_groups", subskill:"場所の仲間", theme:"町", context:"図書館・学校・病院", prompt:"三つに共通することは？", best:"町にある場所", acceptable:"人が集まる所", wrong:["食べ物の名前","動きを表す言葉"], reason:"どれも町の中にあり、人が利用する場所です。", hint:"何を表す名前か考えよう。" },
-  { id:"group-12", level:2, skill:"words.semantic_groups", subskill:"違う場面で仲間分け", theme:"生活", context:"「食べる・飲む・かむ」と同じ仲間", prompt:"仲間に入る言葉は？", best:"味わう", acceptable:"料理する", wrong:["青い","食器"], reason:"口を使って食べ物を受け取る動きの仲間です。", hint:"何をする言葉かに注目しよう。", purpose:"transfer" },
+  { id:"group-12", level:2, skill:"words.semantic_groups", subskill:"違う場面で仲間分け", theme:"生活", context:"「食べる・飲む・かむ」と同じ仲間", prompt:"仲間に入る言葉は？", best:"味わう", wrong:["料理する","青い","食器"], reason:"口を使って食べ物を受け取る動きの仲間です。", hint:"何をする言葉かに注目しよう。", purpose:"transfer", version:2 },
 
   // 3・4年：様子・行動・気持ち・性格
   { id:"feeling-01", level:3, skill:"words.feeling_character", subskill:"安心する気持ち", theme:"生活", context:"なくした鍵が見つかり、肩の力がぬけました。", prompt:"気持ちに一番合う言葉は？", best:"ほっとする", acceptable:"うれしい", wrong:["あせる","うらやましい"], reason:"心配がなくなって安心する場面です。", hint:"見つかる前と後で、心配はどうなったかな。" },
@@ -112,6 +112,7 @@ export const SYSTEMATIC_LANGUAGE_DATA = entries.filter((entry) => entry.skill !=
     subskill: entry.subskill,
     contentLevel: entry.level,
     depth: entry.depth || DEPTH_BY_LEVEL[entry.level],
+    version: entry.version ?? 1,
     purpose: entry.purpose || "practice",
     thinkingTags: [entry.subskill, CATEGORY_BY_SKILL[entry.skill]],
     crossTags: ["学年系統", "語彙"],
