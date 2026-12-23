@@ -274,7 +274,7 @@ ruby rt{font-size:.52em;font-weight:600;color:#5b7a72;letter-spacing:.02em}
 
 
 /* タブレット：問題をできるだけ1画面で見渡せる密度に調整 */
-@media (min-width:621px) and (max-width:1100px){
+@media (min-width:621px) and (max-width:1366px){
   .site-header{
     height:60px;
     padding:0 18px;
@@ -335,7 +335,7 @@ ruby rt{font-size:.52em;font-weight:600;color:#5b7a72;letter-spacing:.02em}
 }
 
 /* タブレット横向きなど高さが限られる画面では、さらに縦の余白を整理 */
-@media (min-width:621px) and (max-width:1100px) and (max-height:850px){
+@media (min-width:621px) and (max-width:1366px) and (max-height:850px){
   .site-header{height:54px}
   .research-page{padding-top:8px;padding-bottom:10px}
   .research-progress{margin:5px 0 8px}
