@@ -19,6 +19,7 @@ export const question = (lab, prefix) => (
   {
     lab,
     skill,
+    version: meta.version ?? 1,
     subskill,
     contentLevel: level,
     depth: meta.depth ?? DEFAULT_DEPTH[level],
