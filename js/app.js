@@ -77,7 +77,7 @@ function researchStatusTemplate(compact = false) {
 }
 
 function header() {
-  return `<header class="site-header">
+  return `<header class="site-header ${state.queue.length && !state.sessionComplete && !["home","carte","vocabulary","notebook","badges","settings","focus"].includes(state.screen) ? "question-mode" : ""}">
     <button class="brand" data-action="home" aria-label="ホームへ戻る"><span class="brand-mark small">こ</span><span><strong>ことラボ</strong><small>言葉を知り、使いこなそう！</small></span></button>
     <nav aria-label="メインメニュー"><button data-action="home" class="${state.screen === "home" ? "active" : ""}">今日のチャレンジ</button><button data-action="focus" class="${state.screen === "focus" ? "active" : ""}">特訓する</button><button data-action="carte" class="${state.screen === "carte" ? "active" : ""}">できたこと</button><button data-action="settings" class="${state.screen === "settings" ? "active" : ""}">せってい</button>${researchStatusTemplate(true)}</nav>
   </header>`;
