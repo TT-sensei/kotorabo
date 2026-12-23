@@ -83,7 +83,10 @@ function header() {
   </header>`;
 }
 
+let lastRenderKey = "";
+
 function render() {
+  const renderKey = `${state.screen}|${state.position}|${state.sessionComplete ? "complete" : "active"}`;
   app.innerHTML = header() + (
     state.screen === "home" ? homeTemplate() :
     state.screen === "carte" ? carteTemplate() :
@@ -94,7 +97,11 @@ function render() {
     state.screen === "focus" ? focusTemplate() :
     state.sessionComplete ? resultTemplate() : questionTemplate()
   );
-  window.scrollTo({ top:0, behavior:"smooth" });
+  // ヒント・解説・解答の表示切替では位置を保ち、画面や問題が変わったときだけ先頭へ戻す。
+  if (renderKey !== lastRenderKey) {
+    window.scrollTo({ top:0, behavior:"auto" });
+    lastRenderKey = renderKey;
+  }
 }
 
 
